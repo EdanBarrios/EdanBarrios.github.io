@@ -1,0 +1,22 @@
+title: Edan Barrios
+description: Engineer building AI products, and a first-time researcher studying what language models learn.
+url: https://edanbarrios.github.io
+baseurl: ""
+author: Edan Barrios
+
+permalink: /writing/:title/
+timezone: America/Los_Angeles
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  math_engine: mathjax
+
+plugins:
+  - jekyll-feed
+feed:
+  path: writing/feed.xml
+
+exclude:
+  - README.md

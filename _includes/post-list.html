@@ -1,0 +1,13 @@
+{% if include.posts.size > 0 %}
+<ol class="post-list" reversed>
+  {% for post in include.posts limit: include.limit %}
+  <li>
+    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %Y" }}</time>
+    <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+    {% if post.description %}<p>{{ post.description }}</p>{% endif %}
+  </li>
+  {% endfor %}
+</ol>
+{% else %}
+<p class="empty">Nothing published yet. The first post covers what went wrong in Phase 1 of the unlearning project, and why the failures were the interesting part.</p>
+{% endif %}

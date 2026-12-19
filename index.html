@@ -1,17 +1,111 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Edan Barrios</title>
-  <style>
-    body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 6rem auto; padding: 0 1.5rem; line-height: 1.6; color: #222; }
-    a { color: #0a58ca; }
-  </style>
-</head>
-<body>
-  <h1>Edan Barrios</h1>
-  <p>Site under construction.</p>
-  <p><a href="https://github.com/EdanBarrios">GitHub</a></p>
-</body>
-</html>
+---
+layout: default
+body_class: home
+---
+<section class="hero" aria-labelledby="hero-name">
+  <canvas class="field" aria-hidden="true"></canvas>
+  <div class="hero-text wrap">
+    <h1 id="hero-name">Edan<br>Barrios</h1>
+    <p class="hero-line">I build AI systems that have to hold up in production, and I run small, careful experiments on what language models actually learn.</p>
+    <ul class="hero-links">
+      <li><a href="mailto:dr.edandre@protonmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/edanbarrios">LinkedIn</a></li>
+      <li><a href="https://github.com/EdanBarrios">GitHub</a></li>
+      <li><a href="{{ '/writing/' | relative_url }}">Writing</a></li>
+    </ul>
+  </div>
+</section>
+
+<div class="wrap sections">
+
+  <section class="block" aria-labelledby="now">
+    <h2 id="now">Now</h2>
+    <div class="block-body prose">
+      <p>Co-founder and chief architect at <strong>Volo</strong>, a multi-tenant flight-operations platform for scheduling, dispatch and billing. Before that I shipped search and retrieval systems as an AI engineer. B.S. in Electrical Engineering and Computer Sciences from UC Berkeley, 2026.</p>
+      <p>I'm looking for engineering roles on teams building with language models, where getting the evaluation right matters as much as shipping.</p>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="work">
+    <h2 id="work">Work</h2>
+    <ol class="timeline block-body">
+      <li>
+        <p class="when"><time>Sep 2026</time> to now</p>
+        <div>
+          <h3>Volo <span>Co-founder and chief architect</span></h3>
+          <p>Lead architecture and hands-on development across React, TypeScript and PostgreSQL. Built availability search that resolves aircraft, instructor and tenant constraints across time zones, and closed every cross-tenant access path across nine tables with negative authorization tests.</p>
+        </div>
+      </li>
+      <li>
+        <p class="when"><time>Jul 2026</time> to <time>Sep 2026</time></p>
+        <div>
+          <h3>Paradigm Study <span>AI engineer, contract</span></h3>
+          <p>Shipped hybrid lexical and Gemini-embedding semantic search with tag-aware ranking. Rebuilt learning-mastery scoring around answered questions instead of passive clicks.</p>
+        </div>
+      </li>
+      <li>
+        <p class="when"><time>Nov 2025</time> to <time>Jun 2026</time></p>
+        <div>
+          <h3>IpVenture <span>AI engineer, part-time</span></h3>
+          <p>Built a Flask retrieval API on Pinecone with automated ingestion, author and category routing, and source-grounded answers.</p>
+        </div>
+      </li>
+      <li>
+        <p class="when"><time>Jun 2025</time> to <time>Aug 2025</time></p>
+        <div>
+          <h3>Onbordea <span>Software engineer intern, Buenos Aires</span></h3>
+          <p>Built onboarding and IT-request workflows in React and Supabase.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="block" aria-labelledby="research">
+    <h2 id="research">Research</h2>
+    <div class="block-body">
+      <article class="feature">
+        <h3><a href="https://github.com/EdanBarrios/directional-unlearning">Directional structure of LLM unlearning</a></h3>
+        <div class="prose">
+          <p>If you unlearn &ldquo;A is B&rdquo; from a model, does &ldquo;B is A&rdquo; go with it? Prior work says the reverse direction survives. I set out to ask the next question: does that surviving direction make the forgotten one faster to relearn?</p>
+          <p>The project is paused before the unlearning runs, but the setup phase produced two findings of its own. Fine-tuning on synthetic facts quietly wrecked the model's general ability (Pile perplexity went from 17.7 to 9,033) while every fact metric stayed perfect. And greedy-decoding accuracy rewarded the collapse, so the evaluation had to move to candidate ranking. Pre-registered thresholds and every deviation are on the record.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="projects">
+    <h2 id="projects">Projects</h2>
+    <ul class="projects block-body">
+      <li>
+        <h3><a href="https://github.com/EdanBarrios/theseus">Theseus</a></h3>
+        <p>Translates C libraries to memory-safe Rust, then runs a differential verifier that checks the Rust matches the C on tested inputs. Built with two teammates at a Gemini hackathon in October 2026.</p>
+      </li>
+      <li>
+        <h3><a href="https://github.com/EdanBarrios/agent-loop">agent-loop</a></h3>
+        <p>Builds a codebase with parallel Claude Code agents: one worker per task in its own Git worktree, a separate critic per pull request, and CI-gated merges.</p>
+      </li>
+      <li>
+        <h3><a href="https://github.com/EdanBarrios/tracegrid">tracegrid</a></h3>
+        <p>Offline static analysis that maps every path from app code to a Supabase database and flags what is exposed but never used. Emits SARIF for CI.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="block" aria-labelledby="writing">
+    <h2 id="writing">Writing</h2>
+    <div class="block-body">
+      {% include post-list.html posts=site.posts limit=5 %}
+      {% if site.posts.size > 5 %}<p class="more"><a href="{{ '/writing/' | relative_url }}">All writing</a></p>{% endif %}
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="contact">
+    <h2 id="contact">Contact</h2>
+    <div class="block-body prose">
+      <p>The fastest way to reach me is <a href="mailto:dr.edandre@protonmail.com">dr.edandre@protonmail.com</a>. I'm also on <a href="https://www.linkedin.com/in/edanbarrios">LinkedIn</a> and <a href="https://github.com/EdanBarrios">GitHub</a>.</p>
+    </div>
+  </section>
+
+</div>
+
+<script src="{{ '/assets/js/field.js' | relative_url }}" defer></script>

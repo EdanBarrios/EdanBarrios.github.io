@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{% include head.html %}
+</head>
+<body class="{{ page.body_class }}">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <a class="bar-name" href="{{ '/' | relative_url }}">Edan Barrios</a>
+    <nav aria-label="Site">
+      <a href="{{ '/writing/' | relative_url }}"{% if page.url contains '/writing/' %} aria-current="page"{% endif %}>Writing</a>
+      <a href="https://github.com/EdanBarrios">GitHub</a>
+    </nav>
+  </header>
+  <main id="main">
+    {{ content }}
+  </main>
+  <footer class="foot wrap">
+    <p>Edan Barrios, {{ site.time | date: "%Y" }}.</p>
+    <p><a href="{{ '/writing/feed.xml' | relative_url }}">Subscribe to writing (RSS)</a></p>
+  </footer>
+</body>
+</html>
