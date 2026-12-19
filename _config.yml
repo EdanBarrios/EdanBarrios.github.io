@@ -1,5 +1,5 @@
 title: Edan Barrios
-description: Engineer building AI products, and a first-time researcher studying what language models learn.
+description: Software engineer, Volo co-founder and independent researcher exploring reliable AI agents.
 url: https://edanbarrios.github.io
 baseurl: ""
 author: Edan Barrios
@@ -20,3 +20,4 @@ feed:
 
 exclude:
   - README.md
+  - SITE_BRIEF.md
