@@ -199,3 +199,26 @@ pre code { background: none; padding: 0; font-size: inherit; }
   *, *::before, *::after { transition: none !important; }
   html { scroll-behavior: auto; }
 }
+
+/* Keep adjacent research entries distinct and the navigation usable on phones. */
+.feature + .feature { margin-top: 2.25rem; }
+.cv-section { margin-top: 2.75rem; }
+.cv-section h2 { font-size: 1.4rem; margin-bottom: 1rem; }
+.cv-section h3 { font-size: 1.125rem; margin-bottom: .3rem; }
+.cv-section ul { padding-left: 1.25rem; }
+.cv-section li { margin: .4rem 0; }
+.cv-entry { margin-bottom: 1.5rem; }
+@media (max-width: 480px) {
+  .bar { gap: .75rem; }
+  .bar nav { gap: .75rem; flex-wrap: wrap; justify-content: flex-end; }
+  .bar-name { white-space: nowrap; }
+  .home .bar-name { visibility: hidden; width: 0; }
+  .home.scrolled .bar-name { visibility: visible; width: auto; }
+}
+@media print {
+  body { background: white; color: #111; font-size: 11pt; }
+  h1, h2, h3, a, .lede, .prose strong { color: #111; }
+  .bar, .foot, .skip, .print-link { display: none; }
+  .writing-page { max-width: none; padding: 0; }
+  .cv-section { margin-top: 1.2rem; break-inside: avoid; }
+}
