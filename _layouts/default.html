@@ -8,6 +8,8 @@
   <header class="bar">
     <a class="bar-name" href="{{ '/' | relative_url }}">Edan Barrios</a>
     <nav aria-label="Site">
+      <a href="{{ '/' | relative_url }}#research">Research</a>
+      <a href="{{ '/cv/' | relative_url }}"{% if page.url == '/cv/' %} aria-current="page"{% endif %}>CV</a>
       <a href="{{ '/writing/' | relative_url }}"{% if page.url contains '/writing/' %} aria-current="page"{% endif %}>Writing</a>
       <a href="https://github.com/EdanBarrios">GitHub</a>
     </nav>
