@@ -9,8 +9,9 @@
     <a class="bar-name" href="{{ '/' | relative_url }}">Edan Barrios</a>
     <nav aria-label="Site">
       <a href="{{ '/' | relative_url }}#research">Research</a>
+      <a href="{{ '/' | relative_url }}#projects">Engineering</a>
       <a href="{{ '/cv/' | relative_url }}"{% if page.url == '/cv/' %} aria-current="page"{% endif %}>CV</a>
-      <a href="{{ '/writing/' | relative_url }}"{% if page.url contains '/writing/' %} aria-current="page"{% endif %}>Writing</a>
+      {% if site.posts.size > 0 %}<a href="{{ '/writing/' | relative_url }}"{% if page.url contains '/writing/' %} aria-current="page"{% endif %}>Writing</a>{% endif %}
       <a href="https://github.com/EdanBarrios">GitHub</a>
     </nav>
   </header>
@@ -19,7 +20,7 @@
   </main>
   <footer class="foot wrap">
     <p>Edan Barrios, {{ site.time | date: "%Y" }}.</p>
-    <p><a href="{{ '/writing/feed.xml' | relative_url }}">Subscribe to writing (RSS)</a></p>
+    {% if site.posts.size > 0 %}<p><a href="{{ '/writing/feed.xml' | relative_url }}">Subscribe to writing (RSS)</a></p>{% endif %}
   </footer>
 </body>
 </html>

@@ -6,8 +6,9 @@ body_class: home
   <canvas class="field" aria-hidden="true"></canvas>
   <div class="hero-content wrap">
     <div class="hero-text">
+      <p class="hero-kicker">Software engineer &middot; UC Berkeley EECS, 2026</p>
       <h1 id="hero-name">Edan<br>Barrios</h1>
-      <p class="hero-line">I build software systems and tools for AI agents, and investigate how to make autonomous software engineering more reliable.</p>
+      <p class="hero-line">I build and study systems for evaluating AI agents and verifying their work. I'm interested in how we can establish trust in an agent's output beyond its own report of success.</p>
       <ul class="hero-links">
         <li><a href="mailto:dr.edandre@protonmail.com">Email</a></li>
         <li><a href="https://www.linkedin.com/in/edanbarrios">LinkedIn</a></li>
@@ -21,112 +22,80 @@ body_class: home
 
 <div class="wrap sections">
 
-  <section class="block" aria-labelledby="now">
-    <h2 id="now">Now</h2>
-    <div class="block-body prose">
-      <p>Co-founder and chief architect at <strong>Volo</strong>, a multi-tenant flight-operations platform for scheduling, dispatch and billing. Before that I shipped search and retrieval systems as an AI engineer. I transferred from College of San Mateo to UC Berkeley, where I earned my B.S. in Electrical Engineering and Computer Sciences in August 2026.</p>
-      <p>My interests span agent infrastructure, retrieval, backend systems, and software verification. I'm interested in engineering roles and research collaborations where reliability and evaluation matter as much as implementation.</p>
-    </div>
-  </section>
-
-  <section class="block" aria-labelledby="work">
-    <h2 id="work">Work</h2>
-    <ol class="timeline block-body">
-      <li>
-        <p class="when"><time>Sep 2026</time> to now</p>
-        <div>
-          <h3>Volo <span>Co-founder and chief architect</span></h3>
-          <p>Lead architecture and hands-on development across React, TypeScript and PostgreSQL. Built availability search that resolves aircraft, instructor and tenant constraints across time zones, and strengthened tenant isolation across nine tables with database constraints and negative authorization tests. Implemented Stripe Connect payment infrastructure with idempotency, verified webhooks and reconciliation.</p>
-        </div>
-      </li>
-      <li>
-        <p class="when"><time>Aug 2026</time> to <time>Sep 2026</time></p>
-        <div>
-          <h3>Paradigm Study <span>AI engineer, contract</span></h3>
-          <p>Implemented hybrid lexical and Gemini-embedding semantic search with tag-aware ranking and durable embedding synchronization. Evaluated retrieval behavior on a 68-post mixed corpus and rebuilt learning-mastery scoring around answered questions instead of passive clicks.</p>
-        </div>
-      </li>
-      <li>
-        <p class="when"><time>Nov 2025</time> to <time>Jun 2026</time></p>
-        <div>
-          <h3>IpVenture <span>AI engineer, part-time</span></h3>
-          <p>Developed Python/Flask retrieval and ingestion workflows using Pinecone, with topic and catalog-backed search for sermon content.</p>
-        </div>
-      </li>
-      <li>
-        <p class="when"><time>Jun 2025</time> to <time>Aug 2025</time></p>
-        <div>
-          <h3>Onbordea <span>Software engineer intern, Buenos Aires</span></h3>
-          <p>Helped migrate a seven-page employee onboarding and IT-request application to a React single-page architecture, and implemented data visualization with Chart.js and Mapbox.</p>
-        </div>
-      </li>
-    </ol>
-  </section>
-
   <section class="block" aria-labelledby="research">
     <h2 id="research">Research</h2>
     <div class="block-body">
-      <div class="prose">
-        <p>I'm developing an independent research practice around a central question: how can we evaluate and verify what AI agents do, rather than trusting their reports of success?</p>
-        <p>Current interests include agent evaluation and failure attribution, evidence-based retrieval, reusable skills, and AI-assisted software verification. I favor reproducible experiments, independent checks, and explicit limitations.</p>
-      </div>
-      <article class="feature">
+      <article class="feature" id="skill-reuse">
         <h3>Reliability of reusable agent skills</h3>
+        <p class="entry-meta">Completed exploratory study &middot; December 2026</p>
         <div class="prose">
-          <p>Completed an exploratory investigation into whether validation can predict the downstream usefulness of lessons extracted from agent trajectories. I am preparing the methods, limitations and corrected analyses for review; the study does not establish a general benefit from validation-based admission.</p>
+          <p>Can a successful agent trajectory be turned into a reliable reusable skill? I investigated whether validation before reuse could distinguish useful lessons from ones that introduce errors in downstream tasks.</p>
+          <p>A faulty lesson propagated errors across subsequent executions while weaknesses in the benchmark allowed malformed outputs to pass. Correcting the grader changed the apparent effectiveness of skill reuse. The study did not establish an advantage for validation-based admission over unrestricted reuse; the original hypotheses remain unresolved.</p>
+          <p class="entry-note">The full methods and results are not yet public.</p>
         </div>
       </article>
-      <article class="feature">
+      <article class="feature" id="directional-unlearning">
         <h3><a href="https://github.com/EdanBarrios/directional-unlearning">Directional structure of LLM unlearning</a></h3>
+        <p class="entry-meta">Protocol development &middot; Paused</p>
         <div class="prose">
-          <p>If you unlearn &ldquo;A is B&rdquo; from a model, does &ldquo;B is A&rdquo; go with it? Prior work suggests the reverse direction can survive. The proposed experiment asks whether that surviving direction makes the forgotten one faster to relearn.</p>
-          <p>The project is paused before the unlearning and relearning runs. During setup, fine-tuning on synthetic facts increased Pile perplexity from 17.7 to 9,033 while the synthetic-fact metrics stayed perfect. Greedy decoding also rewarded that failure, so the protocol moved to candidate ranking. The revised setup failed its held-out generalization threshold. <a href="https://github.com/EdanBarrios/directional-unlearning/blob/main/docs/HANDOFF.md">Methods and decision log</a>.</p>
+          <p>If a model forgets a fact in one direction but retains the reverse relationship, does the surviving knowledge make the forgotten direction easier to relearn?</p>
+          <p>During protocol development, fine-tuning on synthetic facts yielded apparently perfect task metrics while performance on general text degraded dramatically. A revised evaluation based on candidate ranking exposed a failure to generalize to held-out phrasings. I stopped before the unlearning and relearning experiments because the protocol had not met its own prerequisites.</p>
+          <p class="entry-links"><a href="https://github.com/EdanBarrios/directional-unlearning">Protocol, results and stopping decision</a></p>
         </div>
       </article>
     </div>
   </section>
 
   <section class="block" aria-labelledby="projects">
-    <h2 id="projects">Projects</h2>
+    <h2 id="projects">Engineering</h2>
     <ul class="projects block-body">
-      <li>
+      <li id="theseus">
         <h3><a href="https://github.com/EdanBarrios/theseus">Theseus</a></h3>
-        <p>Translates C parsers into safe Rust and compares behavior against the original implementation on shared and held-out inputs. Built with two teammates at a Gemini hackathon; I owned the verifier, pipeline and API. The repository includes a reproducible libexpat run with 2,000 matching test inputs, not a proof of full equivalence. <a href="https://github.com/EdanBarrios/theseus#results">Results and limitations</a>.</p>
+        <p>A model-generated C-to-Rust migration can compile while silently changing program behavior. Theseus runs the original parser and its Rust replacement on shared inputs, feeds behavioral discrepancies back into the repair loop, then independently checks held-out inputs. I owned the verifier, pipeline and API on a three-person project. Differential testing provides evidence of agreement on tested behavior, not a proof of equivalence.</p>
+        <p class="entry-links"><a href="https://github.com/EdanBarrios/theseus#results">Verification results and reproduction</a></p>
       </li>
-      <li>
+      <li id="agent-loop">
         <h3><a href="https://github.com/EdanBarrios/agent-loop">agent-loop</a></h3>
-        <p>Specification-driven parallel coding with isolated Git worktrees, independent PR critics, CI-gated merges, and per-wave scorecards. <a href="https://github.com/EdanBarrios/agent-loop/blob/main/RESULTS.md">Observed runs and limitations</a>.</p>
+        <p>An agent should not be the sole judge of the code it writes. In agent-loop, workers operate in isolated worktrees, separate critics review changes against a specification, and deterministic gates control merging. The recorded runs examine where the system fails, including defects missed by reviewers and failures in the orchestration layer itself.</p>
+        <p class="entry-links"><a href="https://github.com/EdanBarrios/agent-loop/blob/main/RESULTS.md">Run analysis and limitations</a></p>
       </li>
-      <li>
+      <li id="tracegrid">
+        <h3><a href="https://github.com/EdanBarrios/tracegrid">Tracegrid</a></h3>
+        <p>Backend resources can be exposed even when application code never references them. Tracegrid builds a graph connecting recognized client calls to Supabase and Firebase resources, permissions and rules. It surfaces discrepancies such as exposed functions with no recognized caller, with source locations for manual investigation.</p>
+        <p class="entry-links"><a href="https://github.com/EdanBarrios/tracegrid/blob/main/BENCHMARKS.md">Evaluation methodology</a></p>
+      </li>
+      <li id="team-kit">
         <h3><a href="https://github.com/EdanBarrios/team-kit">team-kit</a></h3>
-        <p>Coordination for teams whose members each work with a coding agent. Versioned interface assumptions, read-before-commit checks and a shared live view expose stale work before integration. It detects coordination problems, not program correctness.</p>
-      </li>
-      <li>
-        <h3><a href="https://github.com/EdanBarrios/tracegrid">tracegrid</a></h3>
-        <p>Offline static analysis for Supabase and Firebase, mapping recognized code references to backend resources and access rules. Emits SARIF for CI. The repository documents manual review of selected high-priority findings across 90 public repositories; the tool is not a complete security audit. <a href="https://github.com/EdanBarrios/tracegrid/blob/main/BENCHMARKS.md">Benchmark methodology</a>.</p>
+        <p>When multiple people work with separate coding agents, a passing local check can hide incompatible assumptions. Team-kit tracks shared interface assumptions as versioned dependencies, flags work based on stale contracts, and gates commits until new coordination messages have been read. It detects coordination failures, not semantic correctness.</p>
+        <p class="entry-links"><a href="https://github.com/EdanBarrios/team-kit#evidence">Experiments and integration failures</a></p>
       </li>
     </ul>
   </section>
 
+  {% if site.posts.size > 0 %}
   <section class="block" aria-labelledby="writing">
     <h2 id="writing">Writing</h2>
     <div class="block-body">
       {% include post-list.html posts=site.posts limit=5 %}
-      {% if site.posts.size > 5 %}<p class="more"><a href="{{ '/writing/' | relative_url }}">All writing</a></p>{% endif %}
+      <p class="more"><a href="{{ '/writing/' | relative_url }}">All writing</a></p>
     </div>
   </section>
+  {% endif %}
 
-  <section class="block" aria-labelledby="community">
-    <h2 id="community">Teaching</h2>
+  <section class="block" aria-labelledby="now">
+    <h2 id="now">Background</h2>
     <div class="block-body prose">
-      <p>At College of San Mateo, I founded the Computer Science Club and tutored computer science, mathematics and physics at the STEM Center. I'm interested in helping students without traditional research access build the engineering and reasoning skills to contribute to meaningful technical work.</p>
+      <p>I transferred from College of San Mateo to UC Berkeley, where I earned my B.S. in Electrical Engineering and Computer Sciences in August 2026.</p>
+      <p>At <strong>Volo</strong>, a flight operations platform I co-founded, I work on the engineering of scheduling, billing and tenant isolation. Previously, I built retrieval and ranking systems as an AI engineer at Paradigm Study and IpVenture.</p>
+      <p><a href="{{ '/cv/' | relative_url }}">Professional experience and CV</a></p>
     </div>
   </section>
 
   <section class="block" aria-labelledby="contact">
     <h2 id="contact">Contact</h2>
     <div class="block-body prose">
-      <p>The fastest way to reach me is <a href="mailto:dr.edandre@protonmail.com">dr.edandre@protonmail.com</a>. I'm also on <a href="https://www.linkedin.com/in/edanbarrios">LinkedIn</a> and <a href="https://github.com/EdanBarrios">GitHub</a>.</p>
+      <p>I'm interested in research collaborations on agent evaluation, failure attribution and software verification, as well as software and research engineering opportunities. I welcome feedback on experimental methods and opportunities to contribute to benchmark audits and reproductions.</p>
+      <p><a href="mailto:dr.edandre@protonmail.com">Email</a> &middot; <a href="https://www.linkedin.com/in/edanbarrios">LinkedIn</a> &middot; <a href="https://github.com/EdanBarrios">GitHub</a></p>
     </div>
   </section>
 

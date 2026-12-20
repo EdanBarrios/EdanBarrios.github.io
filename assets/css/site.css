@@ -67,7 +67,7 @@ h1, h2, h3 { font-family: var(--sans); font-weight: 600; margin: 0; color: #fff;
   position: relative;
   display: flex;
   align-items: center;
-  padding-block: clamp(7rem, 12vw, 10rem) clamp(3.5rem, 7vw, 6rem);
+  padding-block: clamp(6.5rem, 9vw, 8rem) clamp(3.25rem, 5vw, 4.75rem);
   background: radial-gradient(120% 90% at 70% 30%, var(--ink) 0%, var(--deep) 100%);
   overflow: hidden;
 }
@@ -81,9 +81,10 @@ h1, h2, h3 { font-family: var(--sans); font-weight: 600; margin: 0; color: #fff;
   pointer-events: none;
 }
 .hero-text { min-width: 0; }
+.hero-kicker { margin: 0 0 1.15rem; color: var(--slate); font: 500 .9375rem/1.45 var(--sans); }
 .hero-text a { pointer-events: auto; }
 .hero h1 {
-  font-size: clamp(3.5rem, 8vw, 7rem);
+  font-size: clamp(3.5rem, 7.5vw, 6.5rem);
   line-height: .88;
   letter-spacing: -.055em;
   font-weight: 700;
@@ -139,10 +140,16 @@ h1, h2, h3 { font-family: var(--sans); font-weight: 600; margin: 0; color: #fff;
 .when { margin: 0.2rem 0 0; font-family: var(--sans); font-size: 0.875rem; color: var(--slate); font-variant-numeric: tabular-nums; line-height: 1.4; }
 .timeline p:not(.when) { margin: 0.6rem 0 0; }
 
-.feature h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+.feature h3 { font-size: 1.5rem; margin-bottom: .4rem; }
+.entry-meta { font: 400 .9rem/1.4 var(--sans); color: var(--slate); margin: 0 0 1rem; }
+.entry-links { font-family: var(--sans); font-size: .95rem; line-height: 1.5; }
+.prose .entry-note { color: var(--slate); font-size: 1.0625rem; font-style: italic; margin-bottom: 0; }
 
 .projects { list-style: none; padding: 0; margin: 0; display: grid; gap: 2.25rem; }
 .projects p { margin: 0.5rem 0 0; }
+.projects li[id], .feature[id] { scroll-margin-top: 5rem; }
+.print-link { font: 500 .9375rem var(--sans); color: var(--peri); cursor: pointer; padding: .45rem .8rem; background: transparent; border: 1px solid var(--rule); border-radius: 4px; }
+.print-link:hover { color: white; border-color: var(--peri); }
 
 /* Post lists */
 .post-list { list-style: none; padding: 0; margin: 0; }
